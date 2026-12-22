@@ -14,7 +14,7 @@ function getUsers() {
             return response.json();
         })
         .then((data) => {
-            // при перевищенні ліміту API повертає { error: "..." } без results
+            // якщо в API збій, приходить { error: "..." } без results
             if (!data.results) {
                 throw new Error(data.error || "немає даних");
             }
